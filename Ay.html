@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>ถึงอารายาที่บ้านผู้เป็นที่รัก</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    font-family: "Sarabun", sans-serif;
+    background: linear-gradient(135deg, #1a1a1a, #3b0a2a);
+    color: white;
+    text-align: center;
+    padding: 50px;
+}
+
+/* กล่องหลัก */
+.container {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 40px;
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 0 30px rgba(255, 0, 100, 0.2);
+    max-width: 600px;
+    margin: auto;
+    animation: fadeIn 1s ease;
+}
+
+/* หัวข้อ */
+h1 {
+    font-weight: 600;
+    color: #ff7aa2;
+}
+
+/* ปุ่ม */
+button {
+    padding: 10px 20px;
+    margin: 10px;
+    font-size: 16px;
+    border-radius: 999px;
+    border: none;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+/* ปุ่มอ่าน */
+.read-btn {
+    background: linear-gradient(45deg, #ff4d6d, #ff7aa2);
+    color: white;
+}
+.read-btn:hover {
+    transform: scale(1.1);
+}
+
+/* ปุ่มชอบ */
+.like-btn {
+    background: #4cafef;
+    color: white;
+}
+.like-btn:hover {
+    transform: scale(1.1);
+}
+
+/* ปุ่มไม่ชอบ */
+.dislike-btn {
+    background: #555;
+    color: white;
+}
+.dislike-btn:hover {
+    transform: scale(1.1);
+}
+
+/* บทกวี */
+#poem {
+    margin-top: 30px;
+    white-space: pre-line;
+    display: none;
+    line-height: 1.8;
+    font-weight: 300;
+    animation: fadeIn 1s ease;
+}
+
+/* แอนิเมชัน */
+@keyframes fadeIn {
+    from {opacity: 0; transform: translateY(20px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>🌸 วันเมษา 🌸</h1>
+
+    <button class="read-btn" onclick="showPoem()">อ่าน</button>
+
+    <div id="poem">
+แด่อารายา ผู้มีสุรเสียงหวานล้ำดุจน้ำผึ้ง  
+แต่ชวนลุ่มหลงดุจไวน์แดงชั้นเลิศ  
+
+เพียงแว่วเสียงท่าน หัวใจข้าก็คล้ายถูกช่วงชิงไปเสียสิ้น  
+
+เหตุใดข้าจึงถลำลึกในมนตร์เสน่ห์ของท่านถึงเพียงนี้  
+หรือแท้จริงแล้ว มิใช่เพียงเสียงอันหอมหวานนั้น  
+แต่เป็นตัวตนของท่าน…ที่ข้ามิอาจถอนใจได้เลย  
+
+<br><br>
+
+<button id="likeBtn" class="like-btn" onclick="like()">ชอบ</button>
+<button id="dislikeBtn" class="dislike-btn" onclick="dislike()">ไม่ชอบ</button>
+    </div>
+</div>
+
+<script>
+let dislikeCount = 0;
+
+function showPoem() {
+    document.getElementById("poem").style.display = "block";
+}
+
+function dislike() {
+    dislikeCount++;
+
+    if (dislikeCount >= 2) {
+        document.getElementById("likeBtn").innerText = "ชอบ";
+        alert("สุดท้ายก็ต้องชอบอยู่ดี :)");
+    }
+}
+
+function like() {
+    document.body.innerHTML = `
+        <div class="container">
+            <h1>🤡 วันนี้คือวันโกหก!</h1>
+            <p>ทั้งหมดนี้...อาจไม่จริงก็ได้นะ</p>
+            <button onclick="location.reload()">ย้อนกลับ</button>
+        </div>
+    `;
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>ถึงอารายาที่บ้านผู้เป็นที่รัก</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    font-family: "Sarabun", sans-serif;
+    background: linear-gradient(135deg, #1a1a1a, #3b0a2a);
+    color: white;
+    text-align: center;
+    padding: 50px;
+}
+
+.container {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 40px;
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 0 30px rgba(255, 0, 100, 0.2);
+    max-width: 600px;
+    margin: auto;
+    animation: fadeIn 1s ease;
+}
+
+h1 {
+    font-weight: 600;
+    color: #ff7aa2;
+}
+
+button {
+    padding: 10px 20px;
+    margin: 10px;
+    font-size: 16px;
+    border-radius: 999px;
+    border: none;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.read-btn {
+    background: linear-gradient(45deg, #ff4d6d, #ff7aa2);
+    color: white;
+}
+
+.read-btn:hover {
+    transform: scale(1.1);
+}
+
+#poem {
+    margin-top: 30px;
+    white-space: pre-line;
+    display: none;
+    line-height: 1.8;
+    font-weight: 300;
+    opacity: 0;
+    transition: 0.5s;
+}
+
+@keyframes fadeIn {
+    from {opacity: 0; transform: translateY(20px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>สิ่งสุดท้าย</h1>
+
+    <button class="read-btn" onclick="showPoem()">อ่าน</button>
+
+    <div id="poem">
+แด่เธอผู้หวานชื่นดุจน้ำผึ้ง  
+เหตุฉะไหนตัวเรามิอาจรู้  
+
+ตัวเธอมีเจ้าของเป็นแน่แท้  
+ตัวค่าเองมิอาจเคียงข้างเธอ  
+
+ผู้ดุจดั่งน้ำผึ้งมีรสหวาน  
+แต่ฉะไหนเราจึงได้แค่มอง  
+
+ตัวเธอน้ำผึ้งเพียงหนึ่งเดียวนั้น  
+ผู้ครองหัวใจนี้เพียงหนึ่งเดียว  
+    </div>
+</div>
+
+<script>
+function showPoem() {
+    const poem = document.getElementById("poem");
+    const btn = document.querySelector(".read-btn");
+
+    poem.style.display = "block";
+
+    setTimeout(() => {
+        poem.style.opacity = 1;
+    }, 50);
+
+    btn.style.display = "none";
+}
+</script>
+
+</body>
+</html>
